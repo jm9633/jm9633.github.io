@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JM — IT Support &amp; QA Engineer</title>
+<meta name="description" content="Portfolio JM — IT Support & QA Engineer. Remote infrastructure monitoring, test case design, bug triage.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0D1117;
+    --bg-raised: #131922;
+    --line: #21262d;
+    --text: #E6EDF3;
+    --text-dim: #7C8B9C;
+    --accent: #3FB950;
+    --accent-dim: #2a6e36;
+    --warn: #F85149;
+    --mono: 'JetBrains Mono', 'SF Mono', Consolas, monospace;
+    --sans: 'Inter', -apple-system, sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    line-height: 1.6;
+    font-size: 16px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  .wrap {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 28px;
+  }
+
+  /* ---------- NAV ---------- */
+  nav {
+    border-bottom: 1px solid var(--line);
+    position: sticky;
+    top: 0;
+    background: rgba(13, 17, 23, 0.92);
+    backdrop-filter: blur(6px);
+    z-index: 10;
+  }
+  nav .wrap {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 56px;
+  }
+  .nav-id {
+    font-family: var(--mono);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .nav-id .dot { color: var(--accent); }
+  .nav-links {
+    display: flex;
+    gap: 24px;
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--text-dim);
+  }
+  .nav-links a:hover { color: var(--text); }
+  @media (max-width: 560px) {
+    .nav-links { gap: 14px; font-size: 12px; }
+  }
+
+  /* ---------- STATUS BADGE (signature element) ---------- */
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    padding: 4px 10px;
+    border: 1px solid var(--accent-dim);
+    border-radius: 3px;
+    color: var(--accent);
+    background: rgba(63, 185, 80, 0.08);
+  }
+  .status::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 0 rgba(63,185,80,0.6);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(63,185,80,0.5); }
+    70% { box-shadow: 0 0 0 6px rgba(63,185,80,0); }
+    100% { box-shadow: 0 0 0 0 rgba(63,185,80,0); }
+  }
+
+  /* ---------- HERO ---------- */
+  header.hero {
+    padding: 88px 0 64px;
+    border-bottom: 1px solid var(--line);
+  }
+  .hero-eyebrow {
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-family: var(--mono);
+    font-size: clamp(28px, 5vw, 42px);
+    font-weight: 800;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    margin-bottom: 18px;
+  }
+  .hero h1 .accent { color: var(--accent); }
+  .hero p.lead {
+    color: var(--text-dim);
+    font-size: 17px;
+    max-width: 540px;
+    margin-bottom: 28px;
+  }
+  .hero-meta {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--text-dim);
+  }
+  .hero-meta span { display: flex; align-items: center; gap: 6px; }
+  .hero-meta .accent { color: var(--accent); }
+
+  /* ---------- SECTION SCAFFOLD ---------- */
+  section { padding: 56px 0; border-bottom: 1px solid var(--line); }
+  section:last-of-type { border-bottom: none; }
+
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    margin-bottom: 32px;
+  }
+  .section-head h2 {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+  }
+  .section-head .rule {
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+  }
+
+  /* ---------- STACK / SKILLS ---------- */
+  .stack-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 14px;
+  }
+  .stack-item {
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 16px;
+    background: var(--bg-raised);
+  }
+  .stack-item .label {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-dim);
+    letter-spacing: 0.05em;
+    margin-bottom: 8px;
+  }
+  .stack-item .value {
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  /* ---------- PROJECT / CASE LOG ---------- */
+  .case {
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    margin-bottom: 16px;
+    overflow: hidden;
+  }
+  .case-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 18px;
+    background: var(--bg-raised);
+    flex-wrap: wrap;
+  }
+  .case-head h3 {
+    font-size: 16px;
+    font-weight: 600;
+  }
+  .case-tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-dim);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    padding: 3px 8px;
+    white-space: nowrap;
+  }
+  .case-body {
+    padding: 16px 18px;
+    font-size: 14.5px;
+    color: var(--text-dim);
+  }
+  .case-body p { margin-bottom: 10px; }
+  .case-body p:last-child { margin-bottom: 0; }
+  .case-body strong { color: var(--text); font-weight: 600; }
+
+  /* ---------- CONTACT ---------- */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+  }
+  .contact-link {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 14px 16px;
+    background: var(--bg-raised);
+    transition: border-color 0.15s ease;
+  }
+  .contact-link:hover { border-color: var(--accent-dim); }
+  .contact-link .k {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--text-dim);
+  }
+  .contact-link .v {
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .contact-link .arrow { color: var(--accent); font-family: var(--mono); }
+
+  footer {
+    padding: 32px 0 56px;
+    text-align: center;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text-dim);
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="nav-id">jm<span class="dot">.</span>dev</div>
+    <div class="nav-links">
+      <a href="#stack">stack</a>
+      <a href="#work">work</a>
+      <a href="#contact">contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-eyebrow">
+      <span class="status">available for work</span>
+    </div>
+    <h1>IT Support &amp; QA Engineer.<br>Gw nyari <span class="accent">bug</span> sebelum user nemu duluan.</h1>
+    <p class="lead">
+      7+ tahun nanganin infrastruktur, monitoring, dan testing. Sekarang remote-handle perangkat lintas negara
+      sambil bangun test case yang jelas, severity yang tepat, dan laporan yang gampang ditindaklanjuti.
+    </p>
+    <div class="hero-meta">
+      <span><span class="accent">●</span> Denpasar, Bali, ID</span>
+      <span>remote-ready</span>
+      <span>Linux · Winbox · JIRA</span>
+    </div>
+  </div>
+</header>
+
+<section id="stack">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>// stack</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="stack-grid">
+      <div class="stack-item">
+        <div class="label">OS &amp; INFRA</div>
+        <div class="value">Linux, Network Monitoring</div>
+      </div>
+      <div class="stack-item">
+        <div class="label">TOOLING</div>
+        <div class="value">Winbox, JIRA</div>
+      </div>
+      <div class="stack-item">
+        <div class="label">QA PRACTICE</div>
+        <div class="value">Bug Reporting, Severity Triage</div>
+      </div>
+      <div class="stack-item">
+        <div class="label">METHOD</div>
+        <div class="value">Test Case Design</div>
+      </div>
+      <div class="stack-item">
+        <div class="label">DATA</div>
+        <div class="value">Excel Reporting &amp; Analysis</div>
+      </div>
+      <div class="stack-item">
+        <div class="label">BACKGROUND</div>
+        <div class="value">Informatics Engineering</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>// case log</h2>
+      <div class="rule"></div>
+    </div>
+
+    <div class="case">
+      <div class="case-head">
+        <h3>Remote Device Monitoring — Multi-region Fleet</h3>
+        <span class="case-tag">ongoing</span>
+      </div>
+      <div class="case-body">
+        <p>Monitoring perangkat VCG untuk klien internasional (Belanda, AS, Jerman) secara remote menggunakan
+        <strong>Linux</strong> dan <strong>Winbox</strong>. Tugas mencakup deteksi anomali, eskalasi insiden, dan
+        dokumentasi tiket lewat <strong>JIRA</strong>.</p>
+        <p>Fokus: memastikan uptime perangkat lintas zona waktu tanpa downtime yang tidak tercatat.</p>
+      </div>
+    </div>
+
+    <div class="case">
+      <div class="case-head">
+        <h3>Fleet/CCTV Ticket Data Analysis</h3>
+        <span class="case-tag">completed</span>
+      </div>
+      <div class="case-body">
+        <p>Mengolah data tiket operasional (NFF) menjadi laporan multi-sheet di <strong>Excel</strong>, lengkap
+        dengan styling dan breakdown yang mudah dibaca tim non-teknis.</p>
+      </div>
+    </div>
+
+    <div class="case">
+      <div class="case-head">
+        <h3>QA Skill-Building: Bug Reports &amp; Test Cases</h3>
+        <span class="case-tag">in progress</span>
+      </div>
+      <div class="case-body">
+        <p>Latihan rutin menulis <strong>bug report</strong> yang actionable, klasifikasi <strong>severity</strong>
+        yang konsisten, dan metodologi <strong>test case</strong> yang bisa dipakai ulang lintas project.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>// contact</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="contact-grid">
+      <a class="contact-link" href="mailto:youremail@example.com">
+        <span><span class="k">email</span><br><span class="v">youremail@example.com</span></span>
+        <span class="arrow">→</span>
+      </a>
+      <a class="contact-link" href="https://github.com/yourusername" target="_blank" rel="noopener">
+        <span><span class="k">github</span><br><span class="v">@yourusername</span></span>
+        <span class="arrow">→</span>
+      </a>
+      <a class="contact-link" href="https://www.upwork.com/freelancers/~yourprofile" target="_blank" rel="noopener">
+        <span><span class="k">upwork</span><br><span class="v">view profile</span></span>
+        <span class="arrow">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  built &amp; deployed via GitHub Pages — last updated 2026
+</footer>
+
+</body>
+</html>
